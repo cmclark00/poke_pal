@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokePal - Personal Pokemon Storage</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PokePal</h1>
+            <p class="subtitle">Your Personal Pokemon Storage Device</p>
+        </header>
+
+        <div class="connection-panel">
+            <div id="connection-status" class="status-disconnected">
+                <span class="status-indicator"></span>
+                <span id="status-text">Not Connected</span>
+            </div>
+            <button id="connect-btn" class="btn btn-primary">Connect</button>
+            <button id="disconnect-btn" class="btn btn-secondary" style="display: none;">Disconnect</button>
+        </div>
+
+        <div id="device-info" class="info-panel" style="display: none;">
+            <h3>Device Information</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Device:</span>
+                    <span id="device-name">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Pokemon Stored:</span>
+                    <span id="pokemon-count">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Storage Capacity:</span>
+                    <span id="storage-capacity">-</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search Pokemon...">
+            </div>
+            <div class="filter-box">
+                <label>Generation:</label>
+                <select id="gen-filter">
+                    <option value="all">All</option>
+                    <option value="1">Gen 1</option>
+                    <option value="2">Gen 2</option>
+                </select>
+            </div>
+            <button id="refresh-btn" class="btn">Refresh</button>
+        </div>
+
+        <div id="pokemon-list" class="pokemon-grid">
+            <div class="empty-state">
+                <p>No Pokemon stored on device</p>
+                <p class="hint">Trade Pokemon from your Game Boy games to get started!</p>
+            </div>
+        </div>
+
+        <div id="pokemon-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="pokemon-details"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
